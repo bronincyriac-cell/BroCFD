@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.brocompiler.com/sitemap.xml
+Sitemap: https://bronincyriac-cell.github.io/BroCFD/sitemap.xml

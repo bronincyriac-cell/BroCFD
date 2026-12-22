@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bro CFD | Free online CFD simulator for students, 2D and 3D</title>
+<meta name="description" content="Bro CFD is a free CFD simulator that runs in your browser. Draw or upload a geometry (STL, DXF, SVG), build a mesh, choose Navier-Stokes, turbulence or heat equations, run the solver and see streamlines, pressure and vortices. Download the matching Python code.">
+<link rel="canonical" href="https://www.brocompiler.com/cfd/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bro">
+<meta property="og:title" content="Bro CFD: free online CFD simulator for students">
+<meta property="og:description" content="Draw a shape, mesh it, run a real finite volume solver in your browser, and take the Python code home. 2D and 3D, no install.">
+<meta property="og:url" content="https://www.brocompiler.com/cfd/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bro CFD","url":"https://www.brocompiler.com/cfd/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and WebGL","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Bronin Cyriac"},"description":"Browser-based computational fluid dynamics for students: geometry, meshing, Navier-Stokes, large-eddy simulation and heat transfer solvers, post-processing, and downloadable Python code.","featureList":["2D and 3D flow simulation","STL, DXF and SVG upload","Navier-Stokes, Stokes, ideal flow, LES turbulence, heat transfer","Streamlines, vortices, pressure and temperature fields","Downloadable Python source code"]}</script>
+<script src="analytics.js" async></script>
+<meta name="claude:search" content="Bro CFD, a browser-based computational fluid dynamics tool for students, in 2D and 3D. A person draws a geometry or uploads an STL or DXF, builds a mesh, picks equations and boundary conditions, runs a finite volume solver, and reads colour slices, streamlines, vortices and graphs. It opens up each cell's equation balance and writes matching Python code to download. Indigo, lime and coral look. Also known as a flow simulator, virtual wind tunnel or Navier-Stokes solver.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='118' fill='%232B2370'/><path d='M108 92 L272 187 L108 282 L161 187 Z' fill='%23E6F5C8' stroke='%23E6F5C8' stroke-width='22' stroke-linejoin='round'/><g fill='none' stroke-width='30' stroke-linecap='round'><path d='M318 187 H404' stroke='%23FF6F59'/><path d='M112 350 c60 -44 96 -44 148 0 s92 44 148 0' stroke='%23E6F5C8'/><path d='M112 412 c60 -44 96 -44 148 0 s92 44 148 0' stroke='%23E6F5C8'/></g></svg>">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;--ground:light-dark(#dcefb6,#17113f);--ink:light-dark(#1d1655,#eef7da);--soft:light-dark(#5a5485,#b5b0da);--panel:light-dark(#fff,#221a5b);--field:light-dark(#f2f1fa,#2e2570);--line:light-dark(#d9d6ec,#41378a);--sheet:light-dark(#fff,#0f0a2e);--hot:#ff6f59;--on:#1d1655;--pick:light-dark(#e6f5c8,#40378f);--bad:light-dark(#a8240f,#ffb3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.025em}h3{font-size:17px;font-weight:700;margin:26px 0 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:#2b2370;color:#e6f5c8}
+.brand{display:flex;align-items:center;gap:10px;font-size:25px;letter-spacing:-.03em;line-height:1;white-space:nowrap;font-weight:400}.brand b{font-weight:800}.brand svg{width:38px;height:38px;flex:none}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;font-weight:600;font-size:15px;color:#e6f5c8}nav button:hover{background:#ffffff1f}nav [aria-current]{background:#e6f5c8!important;color:#1d1655}
+@media(max-width:899px){header{flex-wrap:wrap;padding:10px 12px 8px;gap:8px}nav{flex:1 0 100%;order:3;justify-content:flex-start}nav button{padding:0 13px}.brand{font-size:21px}.brand svg{width:32px;height:32px}}
+#dim{display:flex;flex:none;padding:3px;border-radius:99px;background:#ffffff1f}#dim button{min-width:48px;min-height:40px;border:0;border-radius:99px;background:none;font-weight:700;font-size:15px}#dim [aria-pressed=true]{background:#ff6f59;color:#1d1655}
+#undo{flex:none;min-height:44px;padding:0 14px;border:1px solid #e6f5c866;border-radius:99px;background:none;font-weight:600;font-size:15px}#undo:disabled{opacity:.4;cursor:default}@media(max-width:899px){#undo{margin-left:auto}}
+</style>
+<header>
+<h1 class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="118" fill="#E6F5C8"/><path d="M108 92 L272 187 L108 282 L161 187 Z" fill="#2B2370" stroke="#2B2370" stroke-width="22" stroke-linejoin="round"/><g fill="none" stroke-width="30" stroke-linecap="round"><path d="M318 187 H404" stroke="#FF6F59"/><path d="M112 350 c60 -44 96 -44 148 0 s92 44 148 0" stroke="#2B2370"/><path d="M112 412 c60 -44 96 -44 148 0 s92 44 148 0" stroke="#2B2370"/></g></svg><span><b>Bro</b>CFD</span></h1>
+<div id="dim" role="group" aria-label="2D or 3D"><button type="button" data-m="2d" aria-pressed="true">2D</button><button type="button" data-m="3d" aria-pressed="false">3D</button></div>
+<nav id="tabs" aria-label="Steps"></nav>
+<button id="undo" type="button" disabled>Undo</button>
+</header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:calc(100% - 68px);min-height:520px}
+#stage{position:relative;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#head{position:absolute;left:20px;top:16px;right:150px;pointer-events:none;line-height:1.3}#head b{display:block;font-size:24px;font-weight:700;letter-spacing:-.025em;line-height:1.1}#head span{font-size:15px}
+#view3{position:absolute;inset:0}#view3 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#views{position:absolute;right:14px;top:64px;display:flex;flex-direction:column;gap:4px}#views[hidden]{display:none}#views button{min-height:44px;width:92px;border:0;border-radius:14px;background:var(--panel);font-weight:600;font-size:14px}
+#bar.many{max-width:none;display:flex;gap:22px}#bar.many div{flex:1;max-width:340px}#zoom{position:absolute;right:14px;top:14px;display:flex;gap:4px}#zoom button{width:44px;height:44px;border:0;border-radius:14px;background:var(--panel);font-weight:700;font-size:18px}
+#foot{position:absolute;left:20px;right:20px;bottom:14px;display:flex;align-items:end;gap:18px;pointer-events:none}
+#bar{flex:1;max-width:460px;font-size:14px;font-variant-numeric:tabular-nums}#bar i{display:block;height:14px;border-radius:4px;margin:4px 0 2px}#bar p{display:flex;justify-content:space-between}#bar b{font-weight:700}
+#tip{font-size:15px;max-width:46ch}
+#panel{background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+#body{flex:1;overflow-y:auto;padding:24px 22px 28px;scrollbar-width:thin}
+#go{display:flex;gap:10px;padding:12px 22px 16px;border-top:1px solid var(--line);background:var(--panel)}
+#go button{min-height:52px;border-radius:16px;font-weight:700;font-size:17px;border:0;padding:0 20px}#next{flex:1;background:var(--hot);color:var(--on)}#back{background:var(--field)}
+@media(max-width:899px){main{display:block;height:auto}#stage{position:sticky;top:0;z-index:3;height:max(260px,42dvh);background:var(--ground);border-bottom:1px solid var(--line)}#panel{overflow:visible}#body{overflow:visible;padding:22px 16px 24px}#go{position:sticky;bottom:0;padding:10px 16px max(12px,env(safe-area-inset-bottom))}#head{left:14px;top:10px}#head b{font-size:18px}#head span{font-size:13px}#foot{left:14px;right:14px;bottom:8px}#zoom{right:10px;top:8px}#bar{font-size:13px}#bar i{height:8px}#views{display:none}#tip{font-size:13px;line-height:1.3}}
+</style>
+<main>
+<section id="stage" aria-label="Drawing area"><canvas id="cv" tabindex="0" aria-label="The flow domain. Drag shapes to move them, tap a cell to inspect it."></canvas>
+<div id="view3" hidden></div>
+<p id="head" aria-live="off"></p>
+<div id="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+<div id="views" hidden><button type="button" data-v="iso">Angle</button><button type="button" data-v="side">Side</button><button type="button" data-v="top">Top</button><button type="button" data-v="front">Front</button></div>
+<div id="foot"><div id="bar" hidden></div><p id="tip"></p></div></section>
+<style>
+.lead{color:var(--soft);margin:6px 0 0}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}.f label,.lab{display:block;font-size:14px;font-weight:600}.f small{font-weight:400;color:var(--soft);font-size:13px}
+input[type=number],input[type=text],select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:light-dark(#2b2370,#e6f5c8)}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}.rg output{font-weight:700;font-variant-numeric:tabular-nums}.rg input{grid-column:1/-1}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.tick input{width:22px;height:22px;margin:0;flex:none;accent-color:light-dark(#2b2370,#e6f5c8)}
+.b{min-height:44px;padding:8px 16px;border:0;border-radius:14px;background:var(--field);font-weight:600;font-size:15px}.b:hover{background:var(--pick)}.b.main{background:light-dark(#2b2370,#e6f5c8);color:light-dark(#fff,#1d1655)}.b:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>.b{flex:1 1 auto}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--field)}.seg button{border:0;min-height:44px;border-radius:12px;background:none;font-weight:600;font-size:15px;line-height:1.15;padding:4px}.seg [aria-pressed=true]{background:light-dark(#2b2370,#e6f5c8);color:light-dark(#fff,#1d1655)}
+#cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#cases button{display:flex;flex-direction:column;text-align:left;border:0;border-radius:16px;background:var(--field);padding:10px 12px 12px;line-height:1.25}#cases button:hover{background:var(--pick)}#cases [aria-pressed=true]{background:var(--pick);box-shadow:inset 0 0 0 2px var(--ink)}#cases svg{width:100%;height:58px;margin-bottom:8px}#cases b{font-size:15px}#cases small{font-size:13px;color:var(--soft)}
+.it{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--field);padding:0 14px;font-weight:600;margin-bottom:6px;text-align:left}.it span{margin-left:auto;font-weight:400;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}.it[aria-pressed=true]{background:var(--pick);box-shadow:inset 0 0 0 2px var(--ink)}
+.file{position:relative;display:block;border:2px dashed var(--line);border-radius:18px;padding:18px;text-align:center;cursor:pointer}.file:hover{border-color:var(--ink)}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}.file b{display:block}.file small{font-size:14px;color:var(--soft)}
+.say{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--field);font-size:15px}.say.warn{background:#ff6f59;color:#1d1655}.say:empty{display:none}
+dl.n{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px 16px;margin:18px 0 0}dl.n dt{font-size:14px;color:var(--soft);line-height:1.3}dl.n dd{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.eq{display:block;width:100%;text-align:left;border:0;border-radius:18px;background:var(--field);padding:14px 16px;margin-bottom:8px}.eq:hover{background:var(--pick)}.eq[aria-pressed=true]{background:var(--pick);box-shadow:inset 0 0 0 2px var(--ink)}.eq b{display:block;font-size:17px}.eq small{display:block;font-size:14px;line-height:1.35;color:var(--soft)}.eq math,.say math{font-size:17px;margin:8px 0 4px}.eq div{overflow-x:auto;overflow-y:hidden}
+.side{padding:14px 0;border-top:1px solid var(--line)}.side:first-of-type{border:0}.side h3{margin:0 0 8px}
+.plot{width:100%;height:170px;display:block;margin-top:6px}.plot text{font-size:13px;fill:var(--soft);font-variant-numeric:tabular-nums}.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:600}.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}ol.steps li{padding:10px 0 10px 38px;position:relative;border-top:1px solid var(--line);font-size:15px}ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:light-dark(#2b2370,#e6f5c8);color:light-dark(#fff,#1d1655);text-align:center;font-weight:700;font-size:14px;line-height:26px}ol.steps b{display:block}
+.term{display:grid;grid-template-columns:6.6em minmax(0,1fr) 5.4em;gap:8px;align-items:center;font-size:15px;min-height:32px}.term output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.term i{position:relative;height:16px;background:linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat}.term i::after{content:"";position:absolute;top:2px;bottom:2px;left:var(--l);width:var(--w);background:var(--c);border-radius:3px}
+pre{margin:12px 0 0;padding:16px;border-radius:16px;background:#17113f;color:#e6f5c8;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;max-height:62vh;tab-size:4}pre .c{color:#a9a2e0}pre .h{color:#ff9c8b;font-weight:700}
+footer{padding:18px 22px;font-size:14px;color:var(--soft)}footer a{color:inherit;font-weight:600}
+</style>
+<section id="panel" aria-label="Settings"><div id="body"></div><div id="go"><button type="button" id="back">Back</button><button type="button" id="next">Next</button></div></section>
+</main>
+<script src="geometry.js"></script>
+<script src="solver.js"></script>
+<script src="python.js"></script>
+<script src="geometry3.js"></script>
+<script src="solver3.js"></script>
+<script src="python3d.js"></script>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="app3.js"></script>
+<noscript><div style="padding:24px;max-width:70ch"><h2>Bro CFD needs JavaScript</h2><p>Bro CFD is a free online CFD simulator for students. It runs a finite volume solver for flow and heat transfer in your browser, in 2D and 3D, and lets you download the Python code behind each simulation. Turn on JavaScript to use it.</p></div></noscript>
+</body>
+</html>

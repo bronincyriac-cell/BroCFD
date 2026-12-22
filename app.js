@@ -223,7 +223,7 @@ const P = {
     <h3>Domain</h3><div class="f">${num('Width', 'W', 'm')}${num('Height', 'H', 'm')}</div>`}
     <h3>Or start from a ready case</h3><div id="cases">${Geo.CASES.map(([id, n, t]) => `<button type="button" data-a="case" data-v="${id}" aria-pressed="${S.id === id}">${ICON[id]}<b>${n}</b><small>${t}</small></button>`).join('')}</div>
     <h3>Case file</h3><div class="row"><button type="button" class="b" data-a="savecase">Save case</button><label class="b" style="position:relative;text-align:center;cursor:pointer;display:grid;place-items:center">Open case<input type="file" id="open" accept=".json" style="position:absolute;inset:0;opacity:0"></label></div>${saveMsg ? `<p class="say" role="status">${saveMsg}</p>` : ''}
-    <footer style="padding:26px 0 0">Bro CFD, built by Bronin Cyriac. Also from Bro: <a href="https://www.brocompiler.com" target="_blank" rel="noopener">BroCompiler</a></footer>`;
+    <footer style="padding:26px 0 0">Bro CFD, built by Bronin Cyriac. Part of <a href="https://bronincyriac-cell.github.io/">BroLabs</a>: <a href="https://www.brocompiler.com/">BroCompiler</a>, <a href="https://bronincyriac-cell.github.io/brodesigns/">BroDesigns</a>, <a href="https://bronincyriac-cell.github.io/BroEditor/">Bro Editor</a></footer>`;
   },
   mesh() {
     const n = Math.round(Math.max(S.W, S.H) / S.mesh.h), m = M; let t = '';

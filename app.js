@@ -122,7 +122,10 @@ function frame(now) {
   fit(); g.clearRect(0, 0, w, h); const on = R && M && (tab === 'solve' || tab === 'results' || tab === 'code'), ink = col('--ink'), sheet = col('--sheet'), line = col('--line');
   g.fillStyle = sheet; g.fillRect(X(0), Y(S.H), S.W * px, S.H * px); g.save(); g.beginPath(); g.rect(X(0), Y(S.H), S.W * px, S.H * px); g.clip();
   if (on) { if (!field || field.q !== show.field) makeField(); g.imageSmoothingEnabled = !show.cells; g.drawImage(field.cv, X(0), Y(S.H), S.W * px, S.H * px); }
-  else if (tab !== 'mesh') { const s = 10 ** Math.floor(Math.log10(S.W / 4)), d = S.W / s > 25 ? s * 5 : s; g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); for (let x = d; x < S.W; x += d) { g.moveTo(X(x), Y(0)); g.lineTo(X(x), Y(S.H)); } for (let y = d; y < S.H; y += d) { g.moveTo(X(0), Y(y)); g.lineTo(X(S.W), Y(y)); } g.stroke(); }
+  else if (tab !== 'mesh') { // engineering paper: fine dots, with a faint line every fifth
+    const s = 10 ** Math.floor(Math.log10(S.W / 4)), d0 = S.W / s > 25 ? s * 5 : s, d = d0 * px > 70 ? d0 / 5 : d0, big = d < d0 ? d0 : d0 * 5, r = 1.1;
+    g.fillStyle = '#3a4a70'; for (let x = d; x < S.W - 1e-9; x += d) for (let y = d; y < S.H - 1e-9; y += d) g.fillRect(X(x) - r, Y(y) - r, 2 * r, 2 * r);
+    g.strokeStyle = '#1b2540'; g.lineWidth = 1; g.beginPath(); for (let x = big; x < S.W - 1e-9; x += big) { g.moveTo(X(x), Y(0)); g.lineTo(X(x), Y(S.H)); } for (let y = big; y < S.H - 1e-9; y += big) { g.moveTo(X(0), Y(y)); g.lineTo(X(S.W), Y(y)); } g.stroke(); }
   const meshOn = M && (tab === 'mesh' || on && show.mesh);
   if (meshOn) { const { xe, ye, nx, ny, solid } = M; if (tab === 'mesh') { g.fillStyle = '#ff6f59'; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) if (solid[i * ny + j]) g.fillRect(X(xe[i]), Y(ye[j + 1]), (xe[i + 1] - xe[i]) * px + .5, (ye[j + 1] - ye[j]) * px + .5); }
     g.globalAlpha = tab === 'mesh' ? (innerWidth < 900 ? .35 : .55) : .3; g.strokeStyle = tab === 'mesh' ? ink : '#fff'; g.lineWidth = .6; g.beginPath(); for (const x of xe) { g.moveTo(X(x), Y(0)); g.lineTo(X(x), Y(S.H)); } for (const y of ye) { g.moveTo(X(0), Y(y)); g.lineTo(X(S.W), Y(y)); } g.stroke(); g.globalAlpha = 1; }
@@ -137,18 +140,23 @@ function frame(now) {
   // bodies
   S.shapes.forEach((s, i) => { const ls = Geo.loops(s), pick = tab === 'geometry' && i === sel;
     if (s.fluid) { trace([[[-1, -1], [S.W + 1, -1], [S.W + 1, S.H + 1], [-1, S.H + 1]], ...ls]); } else trace(ls);
-    if (tab !== 'mesh') { g.fillStyle = on ? '#1d1655' : pick ? '#ff6f59' : col('--ink'); g.globalAlpha = s.fluid && !on ? .35 : 1; g.fill('evenodd'); g.globalAlpha = 1; } trace(ls); g.strokeStyle = on ? '#e6f5c8' : ink; g.lineWidth = tab === 'mesh' ? 2 : 1.5; g.stroke(); });
+    if (tab !== 'mesh') { if (pick && !on) { g.shadowColor = '#ff6f5999'; g.shadowBlur = 22; } g.fillStyle = on ? '#0b0f1a' : pick ? '#ff6f59' : '#33415f'; g.globalAlpha = s.fluid && !on ? .3 : 1; g.fill('evenodd'); g.globalAlpha = 1; g.shadowBlur = 0; } trace(ls); g.strokeStyle = on ? '#e8ecf4' : pick ? '#ffd3ca' : '#a9b6d0'; g.lineWidth = tab === 'mesh' ? 2 : 1.5; g.stroke(); });
   if (tab === 'results' && R) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.setLineDash([7, 5]); g.beginPath(); if (show.dir === 'y') { g.moveTo(X(show.at * S.W), Y(0)); g.lineTo(X(show.at * S.W), Y(S.H)); } else { g.moveTo(X(0), Y(show.at * S.H)); g.lineTo(X(S.W), Y(show.at * S.H)); } g.stroke(); g.setLineDash([]);
     if (spot) { const { xe, ye } = M, i = spot.i, j = spot.j; g.strokeStyle = '#ff6f59'; g.lineWidth = 3; const a = Math.max(8, (xe[i + 1] - xe[i]) * px), b = Math.max(8, (ye[j + 1] - ye[j]) * px); g.strokeRect(X(M.xc[i]) - a / 2, Y(M.yc[j]) - b / 2, a, b); } }
-  g.restore(); sides(ink);
+  g.restore(); g.strokeStyle = '#2e3a57'; g.lineWidth = 1; g.strokeRect(X(0) + .5, Y(S.H) + .5, S.W * px - 1, S.H * px - 1); scale(); sides(ink);
   if (draw) { g.strokeStyle = g.fillStyle = '#ff6f59'; g.lineWidth = 3; g.beginPath(); draw.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.stroke(); draw.forEach(([x, y], i) => { g.beginPath(); g.arc(X(x), Y(y), i ? 5 : 8, 0, 7); g.fill(); }); }
 }
 function sides(ink) { // draw what each side does: hatching for walls, arrows in and out
   const b = C.bc, hw = S.W * px, hh = S.H * px; g.lineWidth = 2;
   for (const k of 'LRBT') { const v = k === 'L' || k === 'R', n = k === 'L' || k === 'B' ? -1 : 1, len = v ? hh : hw, at = t => v ? [X(n < 0 ? 0 : S.W), Y(S.H) + t] : [X(0) + t, Y(n < 0 ? 0 : S.H)], out = d => v ? [n * d, 0] : [0, -n * d], ty = b[k].type, heat = b[k].T != null;
-    g.strokeStyle = g.fillStyle = heat ? '#e0432c' : ink; const [x, y] = at(0), [x2, y2] = at(len);
-    if (ty === 'wall' || ty === 'slip') { g.lineWidth = ty === 'wall' ? 4 : 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke(); g.lineWidth = 2; if (ty === 'wall' && b[k].U) { const m = at(len / 2), o = out(12), s = Math.sign(b[k].U) * 26; arrow(m[0] + o[0] - (v ? 0 : s), m[1] + o[1] + (v ? s : 0), v ? 0 : 2 * s, v ? -2 * s : 0); } }
+    g.strokeStyle = g.fillStyle = heat ? '#ff8a5c' : ty === 'inlet' || ty === 'outlet' ? '#6cc6ff' : ink; const [x, y] = at(0), [x2, y2] = at(len);
+    if (ty === 'wall' || ty === 'slip') { g.lineWidth = ty === 'wall' ? 3.5 : 1.5; if (ty === 'slip') g.setLineDash([6, 6]); g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); g.lineWidth = 2; if (ty === 'wall' && b[k].U) { const m = at(len / 2), o = out(12), s = Math.sign(b[k].U) * 26; arrow(m[0] + o[0] - (v ? 0 : s), m[1] + o[1] + (v ? s : 0), v ? 0 : 2 * s, v ? -2 * s : 0); } }
     else { const c = Math.max(2, Math.round(len / 44)), L = innerWidth < 900 ? 10 : 22; for (let i = 0; i < c; i++) { const m = at((i + .5) * len / c), o = out(L + 2), z = out(2), d = ty === 'inlet' ? [z[0] - o[0], z[1] - o[1]] : [o[0] - z[0], o[1] - z[1]], s = ty === 'inlet' ? o : z; arrow(m[0] + s[0], m[1] + s[1], d[0], d[1]); } } }
+}
+function scale() { // a short ruler in the lower right corner, a round number of metres long
+  const want = 110 / px, p = 10 ** Math.floor(Math.log10(want)), m = [1, 2, 5, 10].map(k => k * p).filter(k => k <= want).pop() || p, L = m * px, x1 = w - 22, x0 = x1 - L, y = h - (innerWidth < 900 ? 16 : 26);
+  g.strokeStyle = g.fillStyle = '#97a3ba'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0, y - 5); g.lineTo(x0, y); g.lineTo(x1, y); g.lineTo(x1, y - 5); g.moveTo((x0 + x1) / 2, y - 3); g.lineTo((x0 + x1) / 2, y); g.stroke();
+  g.font = '600 12px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(`${sig(m)} m`, (x0 + x1) / 2, y - 9); g.textAlign = 'start';
 }
 function arrow(x, y, a, b) { const m = Math.hypot(a, b) || 1, e = 6 / m; g.beginPath(); g.moveTo(x, y); g.lineTo(x + a, y + b); g.moveTo(x + a - (a + b * .7) * e, y + b - (b - a * .7) * e); g.lineTo(x + a, y + b); g.lineTo(x + a - (a - b * .7) * e, y + b - (b + a * .7) * e); g.stroke(); }
 function bar() {

@@ -95,6 +95,50 @@ footer{padding:18px 22px;font-size:14px;color:var(--soft)}footer a{color:inherit
 </style>
 <section id="panel" aria-label="Settings"><div id="body"></div><div id="go"><button type="button" id="back">Back</button><button type="button" id="next">Next</button></div></section>
 </main>
+<style>
+/* Pro look: one dark technical palette in every theme */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--ground:#090c13;--ink:#e8ecf4;--soft:#97a3ba;--panel:#10151f;--field:#171f2e;--line:#243049;--sheet:#0c111d;--hot:#ff6f59;--on:#1a0d08;--pick:#1d2840;--lime:#c9f03a;--bad:#ffb3a6}
+body{background:var(--ground);color:var(--ink)}
+header{background:#0b0f18;color:var(--ink);border-bottom:1px solid var(--line);padding:10px 18px}
+nav{counter-reset:st;gap:2px}
+nav button{display:flex;align-items:center;gap:8px;color:var(--soft);border-radius:10px;padding:0 10px 0 6px;font-size:14.5px}
+nav button::before{counter-increment:st;content:counter(st);display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #3a4763;font-size:12.5px;font-weight:700}
+nav button:not(:last-child)::after{content:"";width:12px;height:1.5px;border-radius:1px;background:#2b3650;margin-left:4px}
+nav button:hover{background:#ffffff0c;color:var(--ink)}
+nav [aria-current]{background:#ffffff0f!important;color:var(--ink)!important}
+nav [aria-current]::before{background:var(--lime);border-color:var(--lime);color:#11160a}
+nav button:has(~[aria-current]){color:#cfd7e6}
+nav button:has(~[aria-current])::before{content:"✓";background:#c9f03a1f;border-color:#c9f03a80;color:var(--lime)}
+nav button:has(~[aria-current])::after{background:#c9f03a80}
+#dim{background:#ffffff0a;border:1px solid var(--line)}#dim button{color:var(--soft)}#dim [aria-pressed=true]{background:var(--lime);color:#11160a}
+#undo{border-color:var(--line);color:var(--ink)}#undo:hover:not(:disabled){background:#ffffff0c}
+#stage{background:radial-gradient(110% 85% at 45% 42%,#121c33 0%,#0b1020 45%,#080b12 100%)}
+#head b{font-size:22px}#head span{color:var(--soft)}
+#zoom button,#views button{background:#141b2ad9;border:1px solid var(--line);color:var(--ink);border-radius:12px;backdrop-filter:blur(8px)}#zoom button:hover,#views button:hover{background:#1d2840}
+#bar:not([hidden]){background:#0c111dd9;border:1px solid var(--line);border-radius:12px;padding:8px 12px 6px;backdrop-filter:blur(8px)}#bar i{height:10px;border-radius:3px}
+#tip{color:var(--soft)}
+#panel{background:var(--panel);border-left:1px solid var(--line)}
+#body h2{font-size:24px}h3{font-size:15px;color:#c7d0e0}
+.lead{color:var(--soft)}
+input[type=number],input[type=text],select{background:#0b101b;border-color:var(--line);border-radius:10px;color:var(--ink)}
+input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--lime);outline:0;box-shadow:0 0 0 3px #c9f03a26}
+input[type=range],.tick input{accent-color:var(--lime)}
+.b{background:var(--field);border:1px solid var(--line);border-radius:10px}.b:hover{background:var(--pick);border-color:#33415f}
+.b.main{background:var(--hot);color:var(--on);border-color:transparent}.b.main:hover{background:#ff8571}
+.seg{background:#0b101b;border:1px solid var(--line);border-radius:12px}.seg button{border-radius:9px;color:var(--soft)}.seg [aria-pressed=true]{background:var(--pick);color:var(--ink);box-shadow:inset 0 0 0 1.5px #c9f03a99}
+#cases button,.it,.eq{background:var(--field);border:1px solid var(--line);border-radius:12px}#cases button:hover,.it:hover,.eq:hover{background:var(--pick)}
+#cases [aria-pressed=true],.it[aria-pressed=true],.eq[aria-pressed=true]{background:var(--pick);border-color:var(--lime);box-shadow:none}
+#cases svg rect{stroke:#33415f}
+.file{border-color:#33415f;background:#0b101b}.file:hover{border-color:var(--lime)}
+.say{background:var(--field);border:1px solid var(--line)}.say.warn{background:#2c1712;color:#ffc9bd;border-color:#ff6f5966}
+dl.n{gap:8px}dl.n>div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px}dl.n dd{font-size:21px}
+ol.steps li::before{background:var(--lime);color:#11160a}
+.term i{background:linear-gradient(#3a4763,#3a4763) center/1px 100% no-repeat}
+pre{background:#070a10;border:1px solid var(--line)}
+#go{background:var(--panel);border-top-color:var(--line)}#next{background:var(--hot);color:var(--on);border-radius:12px}#next:hover{background:#ff8571}#back{background:var(--field);border:1px solid var(--line)!important;border-radius:12px}
+footer,footer a{color:var(--soft)}
+@media(max-width:899px){#stage{background:radial-gradient(120% 90% at 50% 45%,#121c33,#080b12)}#panel{border-left:0}nav button{padding:0 8px 0 4px;font-size:14px}nav button:not(:last-child)::after{width:6px}}
+</style>
 <script src="geometry.js"></script>
 <script src="solver.js"></script>
 <script src="python.js"></script>
